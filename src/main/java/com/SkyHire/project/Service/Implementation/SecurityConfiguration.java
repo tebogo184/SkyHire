@@ -50,7 +50,16 @@ public class SecurityConfiguration {
       return  http.csrf(AbstractHttpConfigurer::disable)
               .cors(cors->cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth->
-                        auth.requestMatchers("/login","/register","/getAllProducts")
+                        auth.requestMatchers( "/login",
+        "/register",
+        "/getAllProducts",
+        "/swagger-ui/**",
+        "/swagger-ui.html",
+        "/v3/api-docs/**",
+        "/v3/api-docs.yaml",
+        "/swagger-resources/**",
+        "/webjars/**",
+        "/error")
                                 .permitAll().
                                 anyRequest().
                                 authenticated())
@@ -76,7 +85,7 @@ public class SecurityConfiguration {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
-        cors.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:8081")); // Allow all origins for debugging
+        cors.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:8081")); 
         cors.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         cors.setAllowCredentials(true);
         cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
