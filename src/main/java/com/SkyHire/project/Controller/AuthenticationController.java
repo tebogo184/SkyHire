@@ -1,6 +1,7 @@
 package com.SkyHire.project.Controller;
 
 import com.SkyHire.project.Entity.UserEntity;
+import com.SkyHire.project.Entity.UserLoginDTO;
 import com.SkyHire.project.Entity.UserRequestDTO;
 import com.SkyHire.project.Service.Implementation.AuthenticationServiceImpl;
 import com.SkyHire.project.Utility.ApiErrorResponse;
@@ -30,7 +31,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody UserEntity user){
+    public ResponseEntity<?> login(@RequestBody UserLoginDTO user){
 
 
         return ResponseEntity.status(HttpStatus.OK).body(authService.login(user));

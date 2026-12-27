@@ -3,6 +3,7 @@ package com.SkyHire.project.Service.Implementation;
 import com.SkyHire.project.Entity.Role;
 import com.SkyHire.project.Entity.UserDTO;
 import com.SkyHire.project.Entity.UserEntity;
+import com.SkyHire.project.Entity.UserLoginDTO;
 import com.SkyHire.project.Entity.UserRequestDTO;
 import com.SkyHire.project.ExceptionHandle.ResourceNotFoundException;
 import com.SkyHire.project.Repository.UserRepo;
@@ -57,7 +58,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     }
 
     @Override
-    public UserDTO login(UserEntity user) {
+    public UserDTO login(UserLoginDTO user) {
 
        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword()));
 
