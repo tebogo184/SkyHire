@@ -17,6 +17,7 @@ The project demonstrates backend development, database integration, API design, 
 - Spring Boot 3.4.1
 - Spring Data JPA
 - Spring Security
+- JUnit 5, Mockito
 - MySQL
 - Maven
 - Springdoc OpenAPI (Swagger)
